@@ -1,0 +1,45 @@
+# Oracle Database files
+*.dbf
+*.ctl
+*.ora
+*.trc
+*.trm
+*.dmp
+*.arc
+
+# Oracle logs
+*.log
+
+# SQL Developer user settings
+.sqldeveloper/
+*.jws
+*.sublime-workspace
+
+# Credentials and environment files
+.env
+.env.*
+!.env.example
+*.wallet
+wallet/
+credentials/
+
+# Export and temporary files
+*.tmp
+*.bak
+*.temp
+*.swp
+*.old
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.idea/
+.vscode/
+
+# Temporary files
+*.class
+*.pyc
+__pycache__/
