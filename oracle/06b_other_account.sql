@@ -1,0 +1,85 @@
+-- Task 6 (table-specific privileges): another account + a table to share.
+-- Part A: run as SYSTEM, AFTER 03_profile_user_role.sql (needs HOMEWORK_ROLE).
+-- Part B: run as HOMEWORKU (new connection) to prove the privileges.
+
+SET DEFINE OFF;
+SET SERVEROUTPUT ON;
+
+-- ===================== PART A (SYSTEM) =====================
+
+DECLARE
+    V_COUNT NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO V_COUNT FROM DBA_USERS WHERE USERNAME = 'BANK_ADMIN';
+    IF V_COUNT = 0 THEN
+        EXECUTE IMMEDIATE
+            'CREATE USER BANK_ADMIN IDENTIFIED BY BankAdmin123
+             DEFAULT TABLESPACE HOMEWORKTS QUOTA 10M ON HOMEWORKTS';
+        EXECUTE IMMEDIATE 'GRANT CREATE SESSION, CREATE TABLE TO BANK_ADMIN';
+    END IF;
+
+    -- Re-runnable: drop the two demo tables if they already exist.
+    FOR T IN (SELECT TABLE_NAME FROM DBA_TABLES
+              WHERE OWNER = 'BANK_ADMIN'
+                AND TABLE_NAME IN ('EXCHANGE_RATE', 'INTERNAL_NOTES')) LOOP
+        EXECUTE IMMEDIATE
+            'DROP TABLE BANK_ADMIN.' || T.TABLE_NAME || ' PURGE';
+    END LOOP;
+END;
+/
+
+-- Table that WILL be shared with HOMEWORK_ROLE.
+CREATE TABLE BANK_ADMIN.EXCHANGE_RATE (
+    CURRENCY_CODE VARCHAR2(3)   CONSTRAINT PK_EXCHANGE_RATE PRIMARY KEY,
+    RATE          NUMBER(12,4)  NOT NULL,
+    UPDATED_ON    DATE          DEFAULT SYSDATE NOT NULL
+);
+
+-- Table that is NOT shared (used for the negative test).
+CREATE TABLE BANK_ADMIN.INTERNAL_NOTES (
+    NOTE_ID   NUMBER(10)     CONSTRAINT PK_INTERNAL_NOTES PRIMARY KEY,
+    NOTE_TEXT VARCHAR2(200)
+);
+
+INSERT INTO BANK_ADMIN.EXCHANGE_RATE (CURRENCY_CODE, RATE) VALUES ('USD', 1.0000);
+INSERT INTO BANK_ADMIN.EXCHANGE_RATE (CURRENCY_CODE, RATE) VALUES ('EUR', 0.9200);
+INSERT INTO BANK_ADMIN.EXCHANGE_RATE (CURRENCY_CODE, RATE) VALUES ('GBP', 0.7900);
+INSERT INTO BANK_ADMIN.EXCHANGE_RATE (CURRENCY_CODE, RATE) VALUES ('TRY', 34.5000);
+INSERT INTO BANK_ADMIN.INTERNAL_NOTES (NOTE_ID, NOTE_TEXT) VALUES (1, 'Not visible to HOMEWORKU');
+COMMIT;
+
+-- Read + DML + index privileges on ONE table, given to the role.
+GRANT SELECT, INSERT, UPDATE, DELETE, INDEX
+    ON BANK_ADMIN.EXCHANGE_RATE TO HOMEWORK_ROLE;
+
+-- The role is already assigned to HOMEWORKU in 03_profile_user_role.sql.
+-- Check:
+SELECT GRANTEE, GRANTED_ROLE FROM DBA_ROLE_PRIVS WHERE GRANTEE = 'HOMEWORKU';
+SELECT GRANTEE, OWNER, TABLE_NAME, PRIVILEGE
+FROM DBA_TAB_PRIVS
+WHERE GRANTEE = 'HOMEWORK_ROLE'
+ORDER BY PRIVILEGE;
+
+-- ===================== PART B (connect as HOMEWORKU) =====================
+-- Run each statement and compare with the expected result.
+
+-- 1) Roles enabled for the session            -> HOMEWORK_ROLE appears
+-- SELECT * FROM SESSION_ROLES;
+
+-- 2) READ allowed                              -> 4 rows
+-- SELECT * FROM BANK_ADMIN.EXCHANGE_RATE;
+
+-- 3) DML allowed                               -> 1 row inserted / updated / deleted
+-- INSERT INTO BANK_ADMIN.EXCHANGE_RATE (CURRENCY_CODE, RATE) VALUES ('JPY', 150.0000);
+-- UPDATE BANK_ADMIN.EXCHANGE_RATE SET RATE = 151 WHERE CURRENCY_CODE = 'JPY';
+-- DELETE FROM BANK_ADMIN.EXCHANGE_RATE WHERE CURRENCY_CODE = 'JPY';
+-- COMMIT;
+
+-- 4) INDEX allowed                             -> Index created
+-- CREATE INDEX IDX_HW_RATE ON BANK_ADMIN.EXCHANGE_RATE (RATE);
+-- DROP INDEX IDX_HW_RATE;
+
+-- 5) NEGATIVE tests (must FAIL)
+-- SELECT * FROM BANK_ADMIN.INTERNAL_NOTES;     -> ORA-00942: table or view does not exist
+-- DROP TABLE BANK_ADMIN.EXCHANGE_RATE;         -> ORA-01031: insufficient privileges
+-- CREATE VIEW V_TEST AS SELECT 1 FROM DUAL;    -> ORA-01031: insufficient privileges
