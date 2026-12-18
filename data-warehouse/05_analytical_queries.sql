@@ -93,7 +93,7 @@ ORDER BY
 
 PROMPT ========================================================================
 PROMPT Q3 - BRANCH RANKING BY QUARTERLY TRANSACTION AMOUNT (2026)
-PROMPT RANK restarts independently for each quarter.
+PROMPT Ranking is calculated within each REGION and QUARTER.
 PROMPT ========================================================================
 
 WITH BRANCH_QUARTER AS
@@ -135,13 +135,14 @@ SELECT
     TRANSACTION_AMOUNT,
     RANK() OVER
     (
-        PARTITION BY CALENDAR_YEAR, QUARTER_NUMBER
+        PARTITION BY REGION, CALENDAR_YEAR, QUARTER_NUMBER
         ORDER BY TRANSACTION_AMOUNT DESC
-    ) AS QUARTER_RANK
+    ) AS QUARTER_REGION_RANK
 FROM BRANCH_QUARTER
 ORDER BY
+    REGION,
     QUARTER_NUMBER,
-    QUARTER_RANK,
+    QUARTER_REGION_RANK,
     BRANCH_KEY;
 
 PROMPT ========================================================================
