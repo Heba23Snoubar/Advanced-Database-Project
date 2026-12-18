@@ -127,27 +127,55 @@ CREATE TABLE CARD (
 --   TRANSFER internal    : Sender -> Receiver (different accounts)
 --   TRANSFER external    : Sender -> ECustomer, Receiver = NULL
 CREATE TABLE BANK_TRANSACTION (
-    Transaction_ID       NUMBER(10)    CONSTRAINT PK_BANK_TRANSACTION PRIMARY KEY,
-    Transaction_Date     TIMESTAMP     DEFAULT SYSTIMESTAMP NOT NULL,
-    Transaction_Type     VARCHAR2(20)  NOT NULL
-                         CONSTRAINT CK_TRX_TYPE CHECK (Transaction_Type IN ('WITHDRAWAL','TRANSFER','DEPOSIT')),
-    Amount               NUMBER(15,2)  NOT NULL CONSTRAINT CK_TRX_AMOUNT CHECK (Amount > 0),
-    Description          VARCHAR2(200),
-    Sender_Account_ID    NUMBER(10)    NOT NULL
-                         CONSTRAINT FK_TRX_SENDER REFERENCES ACCOUNT (Account_ID),
-    Receiver_Account_ID  NUMBER(10)
-                         CONSTRAINT FK_TRX_RECEIVER REFERENCES ACCOUNT (Account_ID),
-    ECustomer_ID         NUMBER(10)
-                         CONSTRAINT FK_TRX_ECUSTOMER REFERENCES EXTERNAL_CUSTOMER (ECustomer_ID),
-    Card_ID              NUMBER(10)
-                         CONSTRAINT FK_TRX_CARD REFERENCES CARD (Card_ID),
-    Employee_ID          NUMBER(10)
-                         CONSTRAINT FK_TRX_EMPLOYEE REFERENCES EMPLOYEE (Employee_ID),
-    CONSTRAINT CK_TRX_TARGET CHECK (Transaction_Type = 'TRANSFER'
-                                    OR (Receiver_Account_ID IS NULL AND ECustomer_ID IS NULL)),
-    CONSTRAINT CK_TRX_ONE_TARGET CHECK (Receiver_Account_ID IS NULL OR ECustomer_ID IS NULL),
-    CONSTRAINT CK_TRX_NOT_SELF CHECK (Receiver_Account_ID IS NULL
-                                      OR Receiver_Account_ID <> Sender_Account_ID)
+    Transaction_ID NUMBER(10) CONSTRAINT PK_BANK_TRANSACTION PRIMARY KEY,
+
+    Transaction_Date TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+
+    Transaction_Type VARCHAR2(20) NOT NULL
+        CONSTRAINT CK_TRX_TYPE
+        CHECK (Transaction_Type IN ('WITHDRAWAL','TRANSFER','DEPOSIT')),
+
+    Amount NUMBER(15,2) NOT NULL
+        CONSTRAINT CK_TRX_AMOUNT CHECK (Amount > 0),
+
+    Description VARCHAR2(200),
+
+    Sender_Account_ID NUMBER(10) NOT NULL
+        CONSTRAINT FK_TRX_SENDER REFERENCES ACCOUNT (Account_ID),
+
+    Receiver_Account_ID NUMBER(10)
+        CONSTRAINT FK_TRX_RECEIVER REFERENCES ACCOUNT (Account_ID),
+
+    ECustomer_ID NUMBER(10)
+        CONSTRAINT FK_TRX_ECUSTOMER REFERENCES EXTERNAL_CUSTOMER (ECustomer_ID),
+
+    Card_ID NUMBER(10)
+        CONSTRAINT FK_TRX_CARD REFERENCES CARD (Card_ID),
+
+    Employee_ID NUMBER(10)
+        CONSTRAINT FK_TRX_EMPLOYEE REFERENCES EMPLOYEE (Employee_ID),
+
+    CONSTRAINT CK_TRX_TARGET CHECK (
+        (
+            Transaction_Type = 'TRANSFER'
+            AND (
+                (Receiver_Account_ID IS NOT NULL AND ECustomer_ID IS NULL)
+                OR
+                (Receiver_Account_ID IS NULL AND ECustomer_ID IS NOT NULL)
+            )
+        )
+        OR
+        (
+            Transaction_Type IN ('DEPOSIT', 'WITHDRAWAL')
+            AND Receiver_Account_ID IS NULL
+            AND ECustomer_ID IS NULL
+        )
+    ),
+
+    CONSTRAINT CK_TRX_NOT_SELF CHECK (
+        Receiver_Account_ID IS NULL
+        OR Receiver_Account_ID <> Sender_Account_ID
+    )
 );
 
 CREATE TABLE LOAN (

@@ -3,6 +3,8 @@
 -- Three datafiles, autoextend by 10 MB.
 -- Total maximum size: 2000 MB.
 -- Run as SYSTEM.
+-- Run as SYSTEM on Oracle Enterprise Edition (Windows).
+SET SERVEROUTPUT ON;
 
 DECLARE
     V_COUNT NUMBER;
@@ -16,16 +18,17 @@ BEGIN
         EXECUTE IMMEDIATE q'[
             CREATE TABLESPACE HOMEWORKTS
             DATAFILE
-                '/u01/app/oracle/oradata/XE/homework01.dbf'
+                'C:\APP\SYSUSER\ORADATA\ORCL\HOMEWORK01.DBF'
                     SIZE 334M AUTOEXTEND ON NEXT 10M MAXSIZE 667M,
-                '/u01/app/oracle/oradata/XE/homework02.dbf'
+                'C:\APP\SYSUSER\ORADATA\ORCL\HOMEWORK02.DBF'
                     SIZE 333M AUTOEXTEND ON NEXT 10M MAXSIZE 667M,
-                '/u01/app/oracle/oradata/XE/homework03.dbf'
+                'C:\APP\SYSUSER\ORADATA\ORCL\HOMEWORK03.DBF'
                     SIZE 333M AUTOEXTEND ON NEXT 10M MAXSIZE 666M
         ]';
-        DBMS_OUTPUT.PUT_LINE('HOMEWORKTS created.');
+
+        DBMS_OUTPUT.PUT_LINE('HOMEWORKTS created successfully.');
     ELSE
-        DBMS_OUTPUT.PUT_LINE('HOMEWORKTS already exists.');
+        DBMS_OUTPUT.PUT_LINE('HOMEWORKTS already exists. No changes made.');
     END IF;
 END;
 /
