@@ -49,8 +49,11 @@ INSERT INTO BANK_ADMIN.INTERNAL_NOTES (NOTE_ID, NOTE_TEXT) VALUES (1, 'Not visib
 COMMIT;
 
 -- Read + DML + index privileges on ONE table, given to the role.
-GRANT SELECT, INSERT, UPDATE, DELETE, INDEX
+GRANT SELECT, INSERT, UPDATE, DELETE
     ON BANK_ADMIN.EXCHANGE_RATE TO HOMEWORK_ROLE;
+
+GRANT INDEX
+    ON BANK_ADMIN.EXCHANGE_RATE TO HOMEWORKU;
 
 -- The role is already assigned to HOMEWORKU in 03_profile_user_role.sql.
 -- Check:
