@@ -1,0 +1,59 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.J48 -C 0.25 -M 2
+Relation:     bank_loan_default
+Instances:    25
+Attributes:   5
+              Age_Group
+              Account_Type
+              Card_Ownership
+              Income_Level
+              Loan_Default
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+------------------
+
+Income_Level = LOW
+|   Card_Ownership = Yes: Yes (3.0)
+|   Card_Ownership = No: No (3.0/1.0)
+Income_Level = MEDIUM
+|   Account_Type = BUSINESS: Yes (5.0)
+|   Account_Type = CURRENT: Yes (1.0)
+|   Account_Type = SAVINGS: No (5.0/1.0)
+Income_Level = HIGH: No (8.0/2.0)
+
+Number of Leaves  : 	6
+
+Size of the tree : 	9
+
+
+Time taken to build model: 0 seconds
+
+=== Stratified cross-validation ===
+=== Summary ===
+
+Correctly Classified Instances           9               36      %
+Incorrectly Classified Instances        16               64      %
+Kappa statistic                         -0.2903
+Mean absolute error                      0.6215
+Root mean squared error                  0.7065
+Relative absolute error                123.4752 %
+Root relative squared error            140.1986 %
+Total Number of Instances               25     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.462    0.750    0.400      0.462    0.429      -0.294   0.295     0.443     Yes
+                 0.250    0.538    0.300      0.250    0.273      -0.294   0.295     0.404     No
+Weighted Avg.    0.360    0.648    0.352      0.360    0.354      -0.294   0.295     0.424     
+
+=== Confusion Matrix ===
+
+ a b   <-- classified as
+ 6 7 | a = Yes
+ 9 3 | b = No
+

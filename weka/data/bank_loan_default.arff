@@ -1,0 +1,41 @@
+% Advanced Database Project - Bank Loan Default Classification
+% One record per loan
+% Source: Oracle 11g / HOMEWORKU
+% Number of instances: 25
+% Target: Loan_Default
+% Provisional target rule: LATE payment or positive Late_Fee
+
+@relation bank_loan_default
+
+@attribute Age_Group {18-30,31-45,46-60,60+}
+@attribute Account_Type {BUSINESS,CURRENT,SAVINGS}
+@attribute Card_Ownership {Yes,No}
+@attribute Income_Level {LOW,MEDIUM,HIGH}
+@attribute Loan_Default {Yes,No}
+
+@data
+18-30,BUSINESS,No,MEDIUM,Yes
+60+,SAVINGS,Yes,HIGH,Yes
+18-30,BUSINESS,Yes,HIGH,No
+60+,BUSINESS,Yes,MEDIUM,Yes
+31-45,BUSINESS,Yes,MEDIUM,Yes
+31-45,CURRENT,No,MEDIUM,Yes
+60+,SAVINGS,No,HIGH,No
+46-60,BUSINESS,Yes,HIGH,No
+31-45,BUSINESS,No,MEDIUM,Yes
+31-45,SAVINGS,Yes,MEDIUM,No
+60+,SAVINGS,No,MEDIUM,Yes
+31-45,SAVINGS,Yes,MEDIUM,No
+60+,CURRENT,Yes,LOW,Yes
+60+,BUSINESS,No,LOW,No
+31-45,CURRENT,Yes,HIGH,No
+46-60,SAVINGS,Yes,LOW,Yes
+46-60,CURRENT,Yes,HIGH,No
+31-45,BUSINESS,Yes,LOW,Yes
+31-45,BUSINESS,Yes,HIGH,No
+60+,BUSINESS,Yes,MEDIUM,Yes
+31-45,BUSINESS,No,LOW,Yes
+60+,SAVINGS,Yes,MEDIUM,No
+46-60,BUSINESS,No,LOW,No
+46-60,SAVINGS,Yes,MEDIUM,No
+31-45,BUSINESS,Yes,HIGH,Yes
