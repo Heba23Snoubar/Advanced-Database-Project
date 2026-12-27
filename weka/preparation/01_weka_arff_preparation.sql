@@ -119,6 +119,7 @@ CUSTOMER_FEATURES AS (
                 SELECT 1
                 FROM CARD CD
                 WHERE CD.CUSTOMER_ID = C.CUSTOMER_ID
+                  AND CD.CARD_TYPE = 'CREDIT'
             ) THEN 'Yes'
             ELSE 'No'
         END AS CARD_OWNERSHIP,
@@ -159,6 +160,7 @@ LOAN_TARGET AS (
     FROM LOAN L
     LEFT JOIN LOAN_PAYMENT LP
         ON LP.LOAN_ID = L.LOAN_ID
+    WHERE L.APPROVAL_STATUS = 'APPROVED'
     GROUP BY
         L.LOAN_ID,
         L.CUSTOMER_ID

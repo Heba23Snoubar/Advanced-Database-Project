@@ -1,0 +1,44 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.ZeroR 
+Relation:     bank_loan_default
+Instances:    19
+Attributes:   5
+              Age_Group
+              Account_Type
+              Card_Ownership
+              Income_Level
+              Loan_Default
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+ZeroR predicts class value: Yes
+
+Time taken to build model: 0 seconds
+
+=== Stratified cross-validation ===
+=== Summary ===
+
+Correctly Classified Instances          13               68.4211 %
+Incorrectly Classified Instances         6               31.5789 %
+Kappa statistic                          0     
+Mean absolute error                      0.4506
+Root mean squared error                  0.4782
+Relative absolute error                100      %
+Root relative squared error            100      %
+Total Number of Instances               19     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 1.000    1.000    0.684      1.000    0.813      ?        0.231     0.588     Yes
+                 0.000    0.000    ?          0.000    ?          ?        0.231     0.316     No
+Weighted Avg.    0.684    0.684    ?          0.684    ?          ?        0.231     0.502     
+
+=== Confusion Matrix ===
+
+  a  b   <-- classified as
+ 13  0 |  a = Yes
+  6  0 |  b = No
+
