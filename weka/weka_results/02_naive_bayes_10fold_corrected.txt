@@ -1,0 +1,74 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.bayes.NaiveBayes 
+Relation:     bank_loan_default
+Instances:    19
+Attributes:   5
+              Age_Group
+              Account_Type
+              Card_Ownership
+              Income_Level
+              Loan_Default
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+Naive Bayes Classifier
+
+                  Class
+Attribute           Yes     No
+                 (0.67) (0.33)
+===============================
+Age_Group
+  18-30              2.0    1.0
+  31-45              7.0    4.0
+  46-60              2.0    4.0
+  60+                6.0    1.0
+  [total]           17.0   10.0
+
+Account_Type
+  BUSINESS           9.0    2.0
+  CURRENT            3.0    3.0
+  SAVINGS            4.0    4.0
+  [total]           16.0    9.0
+
+Card_Ownership
+  Yes                3.0    2.0
+  No                12.0    6.0
+  [total]           15.0    8.0
+
+Income_Level
+  LOW                5.0    1.0
+  MEDIUM             8.0    4.0
+  HIGH               3.0    4.0
+  [total]           16.0    9.0
+
+
+
+Time taken to build model: 0 seconds
+
+=== Stratified cross-validation ===
+=== Summary ===
+
+Correctly Classified Instances          12               63.1579 %
+Incorrectly Classified Instances         7               36.8421 %
+Kappa statistic                          0.1074
+Mean absolute error                      0.3887
+Root mean squared error                  0.456 
+Relative absolute error                 86.2775 %
+Root relative squared error             95.3678 %
+Total Number of Instances               19     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.769    0.667    0.714      0.769    0.741      0.108    0.724     0.887     Yes
+                 0.333    0.231    0.400      0.333    0.364      0.108    0.718     0.491     No
+Weighted Avg.    0.632    0.529    0.615      0.632    0.622      0.108    0.722     0.762     
+
+=== Confusion Matrix ===
+
+  a  b   <-- classified as
+ 10  3 |  a = Yes
+  4  2 |  b = No
+

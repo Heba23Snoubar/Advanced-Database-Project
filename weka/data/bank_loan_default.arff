@@ -1,9 +1,10 @@
+
 % Advanced Database Project - Bank Loan Default Classification
-% One record per loan
+% One record per approved loan
 % Source: Oracle 11g / HOMEWORKU
-% Number of instances: 25
+% Number of instances: 19
 % Target: Loan_Default
-% Provisional target rule: LATE payment or positive Late_Fee
+% Target rule: At least one LATE payment or positive Late_Fee
 
 @relation bank_loan_default
 
@@ -15,27 +16,21 @@
 
 @data
 18-30,BUSINESS,No,MEDIUM,Yes
-60+,SAVINGS,Yes,HIGH,Yes
-18-30,BUSINESS,Yes,HIGH,No
+60+,SAVINGS,No,HIGH,Yes
 60+,BUSINESS,Yes,MEDIUM,Yes
-31-45,BUSINESS,Yes,MEDIUM,Yes
+31-45,BUSINESS,No,MEDIUM,Yes
 31-45,CURRENT,No,MEDIUM,Yes
-60+,SAVINGS,No,HIGH,No
 46-60,BUSINESS,Yes,HIGH,No
 31-45,BUSINESS,No,MEDIUM,Yes
-31-45,SAVINGS,Yes,MEDIUM,No
+31-45,SAVINGS,No,MEDIUM,No
 60+,SAVINGS,No,MEDIUM,Yes
-31-45,SAVINGS,Yes,MEDIUM,No
-60+,CURRENT,Yes,LOW,Yes
-60+,BUSINESS,No,LOW,No
-31-45,CURRENT,Yes,HIGH,No
-46-60,SAVINGS,Yes,LOW,Yes
-46-60,CURRENT,Yes,HIGH,No
+31-45,SAVINGS,No,MEDIUM,No
+60+,CURRENT,No,LOW,Yes
+31-45,CURRENT,No,HIGH,No
+46-60,SAVINGS,No,LOW,Yes
+46-60,CURRENT,No,HIGH,No
 31-45,BUSINESS,Yes,LOW,Yes
-31-45,BUSINESS,Yes,HIGH,No
-60+,BUSINESS,Yes,MEDIUM,Yes
+60+,BUSINESS,No,MEDIUM,Yes
 31-45,BUSINESS,No,LOW,Yes
-60+,SAVINGS,Yes,MEDIUM,No
-46-60,BUSINESS,No,LOW,No
-46-60,SAVINGS,Yes,MEDIUM,No
-31-45,BUSINESS,Yes,HIGH,Yes
+46-60,SAVINGS,No,MEDIUM,No
+31-45,BUSINESS,No,HIGH,Yes
